@@ -1,5 +1,5 @@
 {
-  "deployment_version": "20261203-03bd992a",
+  "deployment_version": "20261206-77e463c0",
   "custom_role": {
     "role_id_prefix": "actSecurityCustom",
     "title": "Act Security Custom Role",

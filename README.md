@@ -38,7 +38,7 @@ Terraform 1.5.7 or later and the Google provider 4.0 or later. The module has no
 
 ## Permissions
 
-Act's service account gets these roles at the project or the organization and nothing else: exactly what Act requests when you connect Google Cloud from the Act console. The files in [`permissions/`](permissions) are the only source; the module and this section are built from them, and CI fails when this section drifts from them. The service account's description carries `deployment 20261203-03bd992a`.
+Act's service account gets these roles at the project or the organization and nothing else: exactly what Act requests when you connect Google Cloud from the Act console. The files in [`permissions/`](permissions) are the only source; the module and this section are built from them, and CI fails when this section drifts from them. The service account's description carries `deployment 20261206-77e463c0`.
 
 ### Project roles
 
@@ -138,11 +138,12 @@ The sink filter is `LOG_ID("cloudaudit.googleapis.com/activity")`, or `(LOG_ID("
 
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
-| act\_principal | Act Security workload identity principal authorized to impersonate the scanner service account, from Act's onboarding values. | `string` | n/a | yes |
+| act\_principal | Act Security workload identity principal authorized to impersonate the scanner service account, from Act's onboarding values: either a principalSet on a per-connector pool (.../workloadIdentityPools/act-<12 hex of connector\_id>/attribute.aws\_role/<role>) or a principal in the shared pool (.../workloadIdentityPools/act-connectors/subject/<external\_id>). | `string` | n/a | yes |
 | connector\_id | Act Security connector UUID, from Act's onboarding values. | `string` | n/a | yes |
 | project\_id | GCP project ID. Without organization\_id: the project to scan. With organization\_id: the host project that owns the scanner service account and, unless admin\_activity\_logs sets logs\_project, the audit-log topic and subscription. | `string` | n/a | yes |
 | service\_account\_id | Account ID of the scanner service account this deployment creates, from Act's onboarding values. | `string` | n/a | yes |
 | audit\_logs\_legacy\_names | Keep the shared, unsuffixed names (act-audit-logs, act-audit-logs-sub, act-audit-logs-sink) for the audit-log topic, subscription and sink. Set true on a deployment that already created them, or apply replaces them. New deployments leave it false and get names suffixed with the connector, so connectors in one organization never share a sink. | `bool` | `false` | no |
+| external\_id | Act Security external ID of the connector, the subject of a shared-pool act\_principal, from Act's onboarding values. When set with a principal:// act\_principal it must match its subject. | `string` | `""` | no |
 | organization\_id | GCP organization ID, for example `123456789012`. Null connects the project in project\_id; set it to connect the whole organization. | `string` | `null` | no |
 | permission\_groups | Permission groups this connector has, keyed by the group's script name in snake\_case: access\_map = {} (always on), admin\_activity\_logs = { logs\_project, logs\_region } (needs organization\_id). data\_access\_logs = {} (needs admin\_activity\_logs): widens the sink to Data Access entries and grants roles/logging.privateLogViewer on the organization. It never changes the organization's audit configuration; turn Data Access logs on there with google\_organization\_iam\_audit\_config. Null is access\_map alone. A group set to null is an error: leave it out to turn it off. A setting set to null takes its default. Removing a key removes the group on apply. | `any` | `null` | no |
 

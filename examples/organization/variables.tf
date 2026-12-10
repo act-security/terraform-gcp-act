@@ -22,3 +22,9 @@ variable "organization_id" {
   description = "The numeric ID of the organization to connect."
   type        = string
 }
+
+variable "external_id" {
+  description = "`external_id` from Act's onboarding values, when Act issued one."
+  type        = string
+  default     = ""
+}

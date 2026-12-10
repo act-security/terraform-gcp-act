@@ -39,3 +39,9 @@ variable "data_access_logs" {
   type        = bool
   default     = false
 }
+
+variable "external_id" {
+  description = "`external_id` from Act's onboarding values, when Act issued one."
+  type        = string
+  default     = ""
+}

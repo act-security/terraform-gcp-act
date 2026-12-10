@@ -75,6 +75,17 @@ resource "google_service_account_iam_member" "workload_identity_user" {
   role               = "roles/iam.workloadIdentityUser"
   member             = var.act_principal
 
+  lifecycle {
+    precondition {
+      condition = (
+        startswith(var.act_principal, "principal://")
+        ? var.external_id == "" || endswith(var.act_principal, "/subject/${lower(var.external_id)}")
+        : can(regex("/workloadIdentityPools/act-${substr(replace(lower(var.connector_id), "-", ""), 0, 12)}/", var.act_principal))
+      )
+      error_message = "act_principal names a different external ID than external_id. Use the principal and external_id Act issued for this connector."
+    }
+  }
+
   depends_on = [google_project_service.required_apis]
 }
 

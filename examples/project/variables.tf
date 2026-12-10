@@ -17,3 +17,9 @@ variable "connector_id" {
   description = "`connector_id` from Act's onboarding values."
   type        = string
 }
+
+variable "external_id" {
+  description = "`external_id` from Act's onboarding values, when Act issued one."
+  type        = string
+  default     = ""
+}

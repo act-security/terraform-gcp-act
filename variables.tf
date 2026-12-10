@@ -15,8 +15,16 @@ variable "organization_id" {
 }
 
 variable "act_principal" {
-  description = "Act Security workload identity principal authorized to impersonate the scanner service account, from Act's onboarding values."
+  description = "Act Security workload identity principal authorized to impersonate the scanner service account, from Act's onboarding values: either a principalSet on a per-connector pool (.../workloadIdentityPools/act-<12 hex of connector_id>/attribute.aws_role/<role>) or a principal in the shared pool (.../workloadIdentityPools/act-connectors/subject/<external_id>)."
   type        = string
+
+  validation {
+    condition = (
+      can(regex("^principalSet://iam\\.googleapis\\.com/projects/[0-9]+/locations/global/workloadIdentityPools/[a-z0-9-]+/attribute\\.aws_role/[A-Za-z0-9_+=,.@-]+$", var.act_principal)) ||
+      can(regex("^principal://iam\\.googleapis\\.com/projects/[0-9]+/locations/global/workloadIdentityPools/act-connectors/subject/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", var.act_principal))
+    )
+    error_message = "act_principal must be the principal Act issued for this connector."
+  }
 }
 
 variable "service_account_id" {
@@ -27,6 +35,12 @@ variable "service_account_id" {
 variable "connector_id" {
   description = "Act Security connector UUID, from Act's onboarding values."
   type        = string
+}
+
+variable "external_id" {
+  description = "Act Security external ID of the connector, the subject of a shared-pool act_principal, from Act's onboarding values. When set with a principal:// act_principal it must match its subject."
+  type        = string
+  default     = ""
 }
 
 variable "audit_logs_legacy_names" {
