@@ -4,7 +4,7 @@ variables {
   project_id         = "act-host-project"
   act_principal      = "principalSet://iam.googleapis.com/projects/123456789/locations/global/workloadIdentityPools/act-0f1e2d3c4b5a/attribute.aws_role/act-gcp-scanner"
   service_account_id = "act-0f1e2d3c4b5a"
-  connector_id       = "0f1e2d3c-4b5a-6978-8695-a4b3c2d1e0f9"
+  connector_id       = "0f1e2d3c-4b5a-4978-8695-a4b3c2d1e0f9"
 }
 
 run "project_scope_addresses" {
@@ -119,7 +119,7 @@ run "admin_activity_logs_addresses" {
       length(google_pubsub_subscription_iam_member.audit_logs_act_subscriber) == 1, length(google_project_iam_member.audit_logs_monitoring_viewer) == 1,
       length(google_organization_iam_member.audit_logs_logging_viewer) == 1,
     ])
-    error_message = "admin_activity_logs creates the monitoring API, topic, subscription, sink and four grants, one each."
+    error_message = "Admin_activity_logs creates the monitoring API, topic, subscription, sink and four grants, one each."
   }
 
   assert {
@@ -134,7 +134,7 @@ run "admin_activity_logs_addresses" {
 
   assert {
     condition     = length(google_organization_iam_member.audit_logs_private_log_viewer) == 0
-    error_message = "admin_activity_logs alone does not grant the private log viewer."
+    error_message = "Admin_activity_logs alone does not grant the private log viewer."
   }
 
   assert {
@@ -158,7 +158,7 @@ run "data_access_logs_addresses" {
       length(google_pubsub_subscription_iam_member.audit_logs_act_subscriber) == 1, length(google_project_iam_member.audit_logs_monitoring_viewer) == 1,
       length(google_organization_iam_member.audit_logs_logging_viewer) == 1, length(google_organization_iam_member.audit_logs_private_log_viewer) == 1,
     ])
-    error_message = "data_access_logs adds only the private log viewer grant to the admin_activity_logs resources."
+    error_message = "Data_access_logs adds only the private log viewer grant to the admin_activity_logs resources."
   }
 }
 

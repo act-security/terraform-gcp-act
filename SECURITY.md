@@ -27,4 +27,4 @@ Out of scope: the Act platform itself (report it to security@act.security direct
 
 ## What the module grants
 
-Every permission ships inside the release, in `permissions/`, and the README lists them. The inputs are only the scope, Act's principal and the onboarding values, never role content. The module never creates a service account key, a workload identity pool or a change to the organization's audit configuration. Compare `permissions/` across versions to see whether an upgrade changes what Act can read.
+Every permission ships inside the release, in `permissions/`, and the README lists them. The inputs are only the scope, Act's principal and the onboarding values, never role content. The module never creates a service account key, a workload identity pool or a change to the organization's audit configuration. Compare `permissions_hash` across versions to see whether an upgrade changes what Act can read.

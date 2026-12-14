@@ -4,7 +4,7 @@ variables {
   project_id         = "act-project"
   act_principal      = "principal://iam.googleapis.com/projects/123456789/locations/global/workloadIdentityPools/act-connectors/subject/6f1c2d3e-4b5a-4978-8695-a4b3c2d1e0f9"
   service_account_id = "act-0f1e2d3c4b5a"
-  connector_id       = "0f1e2d3c-4b5a-6978-8695-a4b3c2d1e0f9"
+  connector_id       = "0f1e2d3c-4b5a-4978-8695-a4b3c2d1e0f9"
 }
 
 run "shared_pool_principal_with_matching_external_id_plans" {
@@ -25,7 +25,7 @@ run "shared_pool_principal_without_external_id_plans" {
 
   assert {
     condition     = google_service_account_iam_member.workload_identity_user.role == "roles/iam.workloadIdentityUser"
-    error_message = "An empty external_id skips the subject match."
+    error_message = "A null external_id skips the subject match."
   }
 }
 

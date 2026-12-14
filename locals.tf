@@ -8,6 +8,7 @@ locals {
 
   connector_suffix   = substr(var.connector_id, 0, 12)
   deployment_version = local.manifest.deployment_version
+  permissions_hash   = sha256(join("", [for name in sort(fileset(local.permissions_dir, "*.json")) : filesha256("${local.permissions_dir}/${name}")]))
 
   project_scope_roles = [for entry in jsondecode(file("${local.permissions_dir}/${local.manifest.project_roles_file}")) : entry.role]
   org_scope_roles     = [for entry in jsondecode(file("${local.permissions_dir}/${local.manifest.organization_roles_file}")) : entry.role]

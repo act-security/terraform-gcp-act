@@ -19,7 +19,7 @@ module "act" {
   organization_id    = "123456789012"
   act_principal      = "principalSet://iam.googleapis.com/projects/123456789/locations/global/workloadIdentityPools/act-0f1e2d3c4b5a/attribute.aws_role/act-gcp-scanner"
   service_account_id = "act-0f1e2d3c4b5a"
-  connector_id       = "0f1e2d3c-4b5a-6978-8695-a4b3c2d1e0f9"
+  connector_id       = "0f1e2d3c-4b5a-4978-8695-a4b3c2d1e0f9"
 
   permission_groups = {
     access_map          = {}
@@ -143,7 +143,7 @@ The sink filter is `LOG_ID("cloudaudit.googleapis.com/activity")`, or `(LOG_ID("
 | project\_id | GCP project ID. Without organization\_id: the project to scan. With organization\_id: the host project that owns the scanner service account and, unless admin\_activity\_logs sets logs\_project, the audit-log topic and subscription. | `string` | n/a | yes |
 | service\_account\_id | Account ID of the scanner service account this deployment creates, from Act's onboarding values. | `string` | n/a | yes |
 | audit\_logs\_legacy\_names | Keep the shared, unsuffixed names (act-audit-logs, act-audit-logs-sub, act-audit-logs-sink) for the audit-log topic, subscription and sink. Set true on a deployment that already created them, or apply replaces them. New deployments leave it false and get names suffixed with the connector, so connectors in one organization never share a sink. | `bool` | `false` | no |
-| external\_id | Act Security external ID of the connector, the subject of a shared-pool act\_principal, from Act's onboarding values. When set with a principal:// act\_principal it must match its subject. | `string` | `""` | no |
+| external\_id | Act Security external ID of the connector, the subject of a shared-pool act\_principal, from Act's onboarding values. When set with a principal:// act\_principal it must match its subject. | `string` | `null` | no |
 | organization\_id | GCP organization ID, for example `123456789012`. Null connects the project in project\_id; set it to connect the whole organization. | `string` | `null` | no |
 | permission\_groups | Permission groups this connector has, keyed by the group's script name in snake\_case: access\_map = {} (always on), admin\_activity\_logs = { logs\_project, logs\_region } (needs organization\_id). data\_access\_logs = {} (needs admin\_activity\_logs): widens the sink to Data Access entries and grants roles/logging.privateLogViewer on the organization. It never changes the organization's audit configuration; turn Data Access logs on there with google\_organization\_iam\_audit\_config. Null is access\_map alone. A group set to null is an error: leave it out to turn it off. A setting set to null takes its default. Removing a key removes the group on apply. | `any` | `null` | no |
 
@@ -153,4 +153,6 @@ The sink filter is `LOG_ID("cloudaudit.googleapis.com/activity")`, or `(LOG_ID("
 | ---- | ----------- |
 | audit\_logs\_region | Region the audit-log topic's message storage is pinned to; null when unpinned or when permission\_groups has no admin\_activity\_logs. Registration on Act's side takes it alongside the subscription. |
 | audit\_logs\_subscription | Pub/Sub subscription Act pulls Cloud Audit Logs from. Provide this to Act Security when permission\_groups has admin\_activity\_logs; null otherwise. |
+| deployment\_version | The Act deployment version this release grants, stamped on the scanner service account's description. |
+| permissions\_hash | SHA-256 over the permission files of this release. Compare it across versions to see whether an upgrade changes what Act can read. |
 | service\_account\_email | Email of the created service account. Provide this to Act Security to complete the connection setup. |

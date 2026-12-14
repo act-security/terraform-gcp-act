@@ -26,5 +26,5 @@ variable "organization_id" {
 variable "external_id" {
   description = "`external_id` from Act's onboarding values, when Act issued one."
   type        = string
-  default     = ""
+  default     = null
 }

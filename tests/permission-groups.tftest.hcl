@@ -5,7 +5,7 @@ variables {
   organization_id    = "123456789012"
   act_principal      = "principalSet://iam.googleapis.com/projects/123456789/locations/global/workloadIdentityPools/act-0f1e2d3c4b5a/attribute.aws_role/act-gcp-scanner"
   service_account_id = "act-0f1e2d3c4b5a"
-  connector_id       = "0f1e2d3c-4b5a-6978-8695-a4b3c2d1e0f9"
+  connector_id       = "0f1e2d3c-4b5a-4978-8695-a4b3c2d1e0f9"
 }
 
 run "unset_has_no_audit_logs" {
@@ -13,7 +13,7 @@ run "unset_has_no_audit_logs" {
 
   assert {
     condition     = length(google_logging_organization_sink.audit_logs) == 0 && output.audit_logs_subscription == null
-    error_message = "permission_groups = null is access_map alone and must not add audit logs"
+    error_message = "Permission_groups = null is access_map alone and must not add audit logs."
   }
 }
 
@@ -26,7 +26,7 @@ run "access_map_only" {
 
   assert {
     condition     = length(google_logging_organization_sink.audit_logs) == 0 && length(google_organization_iam_member.org_scope_roles) > 0
-    error_message = "access_map alone must grant the organization roles and no audit logs"
+    error_message = "Access_map alone must grant the organization roles and no audit logs."
   }
 }
 
@@ -39,19 +39,19 @@ run "admin_activity_logs_defaults" {
 
   assert {
     condition     = google_logging_organization_sink.audit_logs[0].filter == "LOG_ID(\"cloudaudit.googleapis.com/activity\") AND NOT protoPayload.serviceName=\"k8s.io\""
-    error_message = "without the data_access_logs group the sink must route Admin Activity only"
+    error_message = "Without the data_access_logs group the sink must route Admin Activity only."
   }
   assert {
     condition     = google_logging_organization_sink.audit_logs[0].name == "act-audit-logs-sink-0f1e2d3c4b5a" && google_pubsub_topic.audit_logs[0].name == "act-audit-logs-0f1e2d3c4b5a"
-    error_message = "a new deployment must name the sink and topic after the connector"
+    error_message = "A new deployment must name the sink and topic after the connector."
   }
   assert {
     condition     = output.audit_logs_subscription == "projects/act-host-project/subscriptions/act-audit-logs-sub-0f1e2d3c4b5a"
-    error_message = "admin_activity_logs must default the logs project to the host project"
+    error_message = "Admin_activity_logs must default the logs project to the host project."
   }
   assert {
     condition     = output.audit_logs_region == null
-    error_message = "admin_activity_logs must default to no region"
+    error_message = "Admin_activity_logs must default to no region."
   }
 }
 
@@ -66,11 +66,11 @@ run "admin_activity_logs_settings" {
 
   assert {
     condition     = output.audit_logs_subscription == "projects/act-logs-project/subscriptions/act-audit-logs-sub-0f1e2d3c4b5a"
-    error_message = "logs_project must place the subscription"
+    error_message = "Logs_project must place the subscription."
   }
   assert {
     condition     = output.audit_logs_region == "europe-west1"
-    error_message = "logs_region must pin the topic"
+    error_message = "Logs_region must pin the topic."
   }
 }
 
@@ -83,7 +83,7 @@ run "null_settings_take_defaults" {
 
   assert {
     condition     = output.audit_logs_subscription == "projects/act-host-project/subscriptions/act-audit-logs-sub-0f1e2d3c4b5a" && output.audit_logs_region == null
-    error_message = "null settings must take their defaults"
+    error_message = "Null settings must take their defaults."
   }
 }
 
@@ -96,11 +96,11 @@ run "data_access_logs_widens_the_sink_and_grants_the_log_viewer" {
 
   assert {
     condition     = google_logging_organization_sink.audit_logs[0].filter == "(LOG_ID(\"cloudaudit.googleapis.com/activity\") OR LOG_ID(\"cloudaudit.googleapis.com/data_access\")) AND NOT protoPayload.serviceName=\"k8s.io\""
-    error_message = "with the data_access_logs group the sink must route Admin Activity and Data Access"
+    error_message = "With the data_access_logs group the sink must route Admin Activity and Data Access."
   }
   assert {
     condition     = length(google_organization_iam_member.audit_logs_private_log_viewer) == 1 && google_organization_iam_member.audit_logs_private_log_viewer[0].role == "roles/logging.privateLogViewer"
-    error_message = "data_access_logs must grant roles/logging.privateLogViewer on the organization"
+    error_message = "Data_access_logs must grant roles/logging.privateLogViewer on the organization."
   }
 }
 
@@ -113,7 +113,7 @@ run "without_data_access_logs_no_log_viewer_grant" {
 
   assert {
     condition     = length(google_organization_iam_member.audit_logs_private_log_viewer) == 0
-    error_message = "without data_access_logs the privateLogViewer grant must be absent"
+    error_message = "Without data_access_logs the privateLogViewer grant must be absent."
   }
 }
 
@@ -237,7 +237,7 @@ run "legacy_names_are_kept_on_request" {
 
   assert {
     condition     = google_logging_organization_sink.audit_logs[0].name == "act-audit-logs-sink" && output.audit_logs_subscription == "projects/act-host-project/subscriptions/act-audit-logs-sub"
-    error_message = "audit_logs_legacy_names must keep the shared names"
+    error_message = "Audit_logs_legacy_names must keep the shared names."
   }
 }
 
@@ -251,7 +251,7 @@ run "legacy_names_keep_the_existing_resource_names" {
 
   assert {
     condition     = google_pubsub_topic.audit_logs[0].name == "act-audit-logs" && google_pubsub_subscription.audit_logs[0].name == "act-audit-logs-sub" && google_logging_organization_sink.audit_logs[0].name == "act-audit-logs-sink"
-    error_message = "legacy names must keep the names an existing deployment holds, so nothing is replaced"
+    error_message = "Legacy names must keep the names an existing deployment holds, so nothing is replaced."
   }
 }
 

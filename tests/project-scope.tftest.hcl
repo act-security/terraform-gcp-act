@@ -4,7 +4,7 @@ variables {
   project_id         = "act-project"
   act_principal      = "principalSet://iam.googleapis.com/projects/123456789/locations/global/workloadIdentityPools/act-0f1e2d3c4b5a/attribute.aws_role/act-gcp-scanner"
   service_account_id = "act-0f1e2d3c4b5a"
-  connector_id       = "0f1e2d3c-4b5a-6978-8695-a4b3c2d1e0f9"
+  connector_id       = "0f1e2d3c-4b5a-4978-8695-a4b3c2d1e0f9"
 }
 
 run "access_map_only_outputs" {

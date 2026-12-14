@@ -30,23 +30,34 @@ variable "act_principal" {
 variable "service_account_id" {
   description = "Account ID of the scanner service account this deployment creates, from Act's onboarding values."
   type        = string
+
+  validation {
+    condition     = can(regex("^[a-z](?:[-a-z0-9]{4,28}[a-z0-9])$", var.service_account_id))
+    error_message = "service_account_id must be a GCP service account ID: 6 to 30 characters, lowercase letters, digits and hyphens, starting with a letter."
+  }
 }
 
 variable "connector_id" {
   description = "Act Security connector UUID, from Act's onboarding values."
   type        = string
+
+  validation {
+    condition     = can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$", var.connector_id))
+    error_message = "connector_id must be a UUIDv4."
+  }
 }
 
 variable "external_id" {
   description = "Act Security external ID of the connector, the subject of a shared-pool act_principal, from Act's onboarding values. When set with a principal:// act_principal it must match its subject."
   type        = string
-  default     = ""
+  default     = null
 }
 
 variable "audit_logs_legacy_names" {
   description = "Keep the shared, unsuffixed names (act-audit-logs, act-audit-logs-sub, act-audit-logs-sink) for the audit-log topic, subscription and sink. Set true on a deployment that already created them, or apply replaces them. New deployments leave it false and get names suffixed with the connector, so connectors in one organization never share a sink."
   type        = bool
   default     = false
+  nullable    = false
 }
 
 variable "permission_groups" {
