@@ -34,7 +34,7 @@ A deployment created by Act's downloaded module keeps its Terraform state under 
 
 ## Compatibility
 
-Terraform 1.5.7 or later and the Google provider 4.0 or later. The module has no provider block: configure `google` in the caller. The tests in `tests/` use a mock provider and need Terraform 1.7 or later.
+Terraform 1.5.7 or later and the Google provider 6.0 or later. The module has no provider block: configure `google` in the caller. The tests in `tests/` use a mock provider and need Terraform 1.7 or later.
 
 ## Permissions
 
@@ -101,13 +101,13 @@ The sink filter is `LOG_ID("cloudaudit.googleapis.com/activity")`, or `(LOG_ID("
 | Name | Version |
 | ---- | ------- |
 | terraform | >= 1.5.7 |
-| google | >= 4.0 |
+| google | >= 6.0 |
 
 ## Providers
 
 | Name | Version |
 | ---- | ------- |
-| google | >= 4.0 |
+| google | >= 6.0 |
 
 
 
