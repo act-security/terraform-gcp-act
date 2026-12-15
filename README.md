@@ -30,7 +30,19 @@ module "act" {
 
 Pass `permission_groups` as Act's onboarding lists them. `admin_activity_logs` needs `organization_id`; `data_access_logs` needs `admin_activity_logs`. See [`examples/`](examples) for a project, an organization and an organization with audit logs.
 
-A deployment created by Act's downloaded module keeps its Terraform state under `module.act`. The resource addresses here are the same, so pointing `source` at this module plans with no changes. Set `audit_logs_legacy_names = true` if that deployment created the shared, unsuffixed audit-log names.
+A deployment created by Act's downloaded module keeps its Terraform state under `module.act`. The resource addresses here are the same, so once the inputs are renamed as described under "Upgrading" below, pointing `source` at this module plans with no changes.
+
+## Upgrading from Act's previous GCP Terraform
+
+Swapping `source` is not enough: some inputs were renamed or replaced. Terraform rejects the old names with `Unsupported argument`, and deleting the audit-log inputs without the replacement makes the plan destroy the organization sink, topic and subscription.
+
+| Previous input | This module |
+|---|---|
+| `org_id` | `organization_id` |
+| `enable_audit_logs = true`, `audit_logs_project_id`, `audit_logs_region` | `permission_groups = { access_map = {}, admin_activity_logs = { logs_project = "...", logs_region = "..." } }` |
+| `audit_logs_legacy_names` | `audit_logs_legacy_names`, unchanged: keep `true` when the unsuffixed names (`act-audit-logs`, `act-audit-logs-sub`, `act-audit-logs-sink`) already exist |
+
+`permission_groups` is the one input for audit logs here: `logs_project` and `logs_region` replace `audit_logs_project_id` and `audit_logs_region`, and both are optional. The other inputs keep their names. Run `terraform plan` and confirm it shows no destroys before you apply.
 
 ## Compatibility
 
