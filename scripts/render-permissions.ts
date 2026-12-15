@@ -12,6 +12,12 @@ const PREDEFINED_ROLES_DOCS = 'https://cloud.google.com/iam/docs/understanding-r
 const JsonFileSchema = z.string().endsWith('.json')
 const RoleSchema = z.string().regex(/^roles\/[A-Za-z.]+$/)
 const ApiSchema = z.string().regex(/^[a-z]+\.googleapis\.com$/)
+const GRANT_SCOPE_LABELS = {
+  subscription: 'the subscription',
+  logs_project: 'the logs project',
+  organization: 'the organization',
+} as const
+const GrantSchema = z.strictObject({ role: RoleSchema, scope: z.enum(['subscription', 'logs_project', 'organization']) })
 
 const ManifestSchema = z.strictObject({
   deployment_version: z.string().regex(/^\d{8}-[0-9a-f]{8}$/),
@@ -35,6 +41,8 @@ const ManifestSchema = z.strictObject({
         label: z.string().min(1),
         description: z.string().min(1),
         settings: z.array(z.string().min(1)).optional(),
+        roles: z.array(GrantSchema).optional(),
+        apis: z.array(ApiSchema).optional(),
       }),
     )
     .min(1),
@@ -59,6 +67,7 @@ const CliSchema = z.union([
 ])
 
 type Manifest = z.infer<typeof ManifestSchema>
+type Group = Manifest['permission_groups'][number]
 type Role = z.infer<typeof RolesFileSchema>[number]
 type AuditLogs = z.infer<typeof AuditLogsFileSchema>
 
@@ -140,11 +149,11 @@ function renderPermissionsDoc({ manifest }: { manifest: Manifest }): string {
     '',
     `Set \`permission_groups\` to the groups Act's onboarding lists. \`${ALWAYS_ON_GROUP}\` is always on. An unknown group fails at plan.`,
     '',
-    '| Group | What it grants | Settings |',
-    '| ----- | -------------- | -------- |',
+    '| Group | What it grants | Roles | APIs | Settings |',
+    '| ----- | -------------- | ----- | ---- | -------- |',
     ...manifest.permission_groups.map(
-      ({ group, label, description, settings }) =>
-        `| \`${group}\` | **${label}.** ${description} | ${renderCodeList({ items: settings ?? [] })} |`,
+      (entry) =>
+        `| \`${entry.group}\` | **${entry.label}.** ${entry.description} | ${renderGrants({ entry })} | ${renderCodeList({ items: entry.apis ?? [] })} | ${renderCodeList({ items: entry.settings ?? [] })} |`,
     ),
     '',
     '### Audit-log streaming',
@@ -174,6 +183,11 @@ function renderAuditLogs({ auditLogs, file }: { auditLogs: AuditLogs; file: stri
     '',
     `The sink filter is \`${auditLogs.admin_activity_clause}\`, or \`(${auditLogs.admin_activity_clause} OR ${auditLogs.data_access_clause})\` with \`data_access_logs\`, followed by \`AND ${auditLogs.exclusion_clause}\`.`,
   ]
+}
+
+function renderGrants({ entry }: { entry: Group }): string {
+  const grants = entry.roles ?? []
+  return grants.length === 0 ? 'none' : grants.map(({ role, scope }) => `\`${role}\` on ${GRANT_SCOPE_LABELS[scope]}`).join(', ')
 }
 
 function renderCodeList({ items }: { items: string[] }): string {

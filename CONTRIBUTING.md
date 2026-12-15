@@ -28,7 +28,7 @@ Point the `google` provider at a sandbox project or organization, apply one of t
 
 ## Permissions
 
-`permissions/` is the only place permissions live: `manifest.json` names the custom role, the deployment version and the permission groups, and the other files list the roles per scope, the APIs, the custom role permissions and the audit-log names and filter clauses. The roles, APIs, custom role, audit-log resources and the Permissions section of the README are all built from these files. The content mirrors what Act requests from the console; change it only together with Act's onboarding. Granting more is a breaking change: title the pull request `feat!:` so release-please cuts a major version.
+`permissions/` is the only place permissions live: `manifest.json` names the custom role, the deployment version and the permission groups, each with the `roles` (`role` and `scope`: `subscription`, `logs_project` or `organization`) and `apis` it grants, and the other files list the roles per scope, the APIs, the custom role permissions and the audit-log names and filter clauses. The roles, APIs, custom role, audit-log resources and the Permissions section of the README are all built from these files. The content mirrors what Act requests from the console; change it only together with Act's onboarding. Granting more is a breaking change: title the pull request `feat!:` so release-please cuts a major version.
 
 `deployment_version` in `manifest.json` is the value Act ships with this content; the scanner service account's description carries it. Update it together with the permission content, to the version Act ships with that content.
 

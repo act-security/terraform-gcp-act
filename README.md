@@ -96,11 +96,11 @@ Enabled on `project_id` and never disabled on destroy. Bootstrap APIs, from [`pe
 
 Set `permission_groups` to the groups Act's onboarding lists. `access_map` is always on. An unknown group fails at plan.
 
-| Group | What it grants | Settings |
-| ----- | -------------- | -------- |
-| `access_map` | **Access map.** Always on. The predefined roles and APIs below, at the project or the organization. | none |
-| `admin_activity_logs` | **Admin Activity logs.** Organization scope only. Streams Admin Activity audit logs through an organization log sink into a Pub/Sub topic and pull subscription, and grants Act `roles/pubsub.subscriber` on the subscription, `roles/monitoring.viewer` on the logs project and `roles/logging.viewer` on the organization. | `logs_project`, `logs_region` |
-| `data_access_logs` | **Data Access logs.** Requires admin_activity_logs. Widens the sink to Data Access audit logs and grants Act `roles/logging.privateLogViewer` on the organization. It never changes the organization's audit configuration. | none |
+| Group | What it grants | Roles | APIs | Settings |
+| ----- | -------------- | ----- | ---- | -------- |
+| `access_map` | **Access map.** Always on. The predefined roles and APIs below, at the project or the organization. | none | none | none |
+| `admin_activity_logs` | **Admin Activity logs.** Organization scope only. Streams Admin Activity audit logs through an organization log sink into a Pub/Sub topic and pull subscription, and grants Act the roles below. | `roles/pubsub.subscriber` on the subscription, `roles/monitoring.viewer` on the logs project, `roles/logging.viewer` on the organization | `monitoring.googleapis.com` | `logs_project`, `logs_region` |
+| `data_access_logs` | **Data Access logs.** Requires admin_activity_logs. Widens the sink to Data Access audit logs and grants Act the role below. It never changes the organization's audit configuration. | `roles/logging.privateLogViewer` on the organization | none | none |
 
 ### Audit-log streaming
 

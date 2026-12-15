@@ -92,7 +92,7 @@ resource "google_service_account_iam_member" "workload_identity_user" {
 resource "google_project_service" "monitoring" {
   count              = local.audit_logs_enabled ? 1 : 0
   project            = local.audit_logs_project_id
-  service            = "monitoring.googleapis.com"
+  service            = local.admin_activity_api
   disable_on_destroy = false
 }
 
@@ -146,14 +146,14 @@ resource "google_pubsub_subscription_iam_member" "audit_logs_act_subscriber" {
   count        = local.audit_logs_enabled ? 1 : 0
   project      = local.audit_logs_project_id
   subscription = google_pubsub_subscription.audit_logs[0].name
-  role         = "roles/pubsub.subscriber"
+  role         = local.admin_activity_roles.subscription
   member       = "serviceAccount:${google_service_account.act_scanner.email}"
 }
 
 resource "google_project_iam_member" "audit_logs_monitoring_viewer" {
   count   = local.audit_logs_enabled ? 1 : 0
   project = local.audit_logs_project_id
-  role    = "roles/monitoring.viewer"
+  role    = local.admin_activity_roles.logs_project
   member  = "serviceAccount:${google_service_account.act_scanner.email}"
 
   depends_on = [google_project_service.monitoring]
@@ -162,13 +162,13 @@ resource "google_project_iam_member" "audit_logs_monitoring_viewer" {
 resource "google_organization_iam_member" "audit_logs_logging_viewer" {
   count  = local.audit_logs_enabled ? 1 : 0
   org_id = local.organization_id
-  role   = "roles/logging.viewer"
+  role   = local.admin_activity_roles.organization
   member = "serviceAccount:${google_service_account.act_scanner.email}"
 }
 
 resource "google_organization_iam_member" "audit_logs_private_log_viewer" {
   count  = local.audit_logs_enabled && local.data_access_logs ? 1 : 0
   org_id = local.organization_id
-  role   = "roles/logging.privateLogViewer"
+  role   = local.data_access_roles.organization
   member = "serviceAccount:${google_service_account.act_scanner.email}"
 }
