@@ -6,7 +6,7 @@ locals {
   is_org_scope     = var.organization_id != null
   is_project_scope = !local.is_org_scope
 
-  connector_suffix   = substr(var.connector_id, 0, 12)
+  connector_suffix   = substr(lower(replace(var.connector_id, "-", "")), 0, 12)
   deployment_version = local.manifest.deployment_version
   permissions_hash   = sha256(join("", [for name in sort(fileset(local.permissions_dir, "*.json")) : filesha256("${local.permissions_dir}/${name}")]))
 

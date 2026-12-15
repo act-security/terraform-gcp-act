@@ -80,7 +80,7 @@ resource "google_service_account_iam_member" "workload_identity_user" {
       condition = (
         startswith(var.act_principal, "principal://")
         ? var.external_id == null ? true : endswith(var.act_principal, "/subject/${lower(var.external_id)}")
-        : can(regex("/workloadIdentityPools/act-${substr(replace(lower(var.connector_id), "-", ""), 0, 12)}/", var.act_principal))
+        : can(regex("/workloadIdentityPools/act-${local.connector_suffix}/", var.act_principal))
       )
       error_message = "act_principal names a different external ID than external_id. Use the principal and external_id Act issued for this connector."
     }

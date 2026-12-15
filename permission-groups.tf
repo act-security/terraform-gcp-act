@@ -14,7 +14,7 @@ locals {
   data_access_logs       = var.permission_groups != null && can(var.permission_groups.data_access_logs)
   audit_logs_sink_filter = "${local.data_access_logs ? "(${local.audit_logs_admin_activity_clause} OR ${local.audit_logs_data_access_clause})" : local.audit_logs_admin_activity_clause} AND ${local.audit_logs_exclusion_clause}"
 
-  audit_logs_name_suffix = var.audit_logs_legacy_names ? "" : "-${substr(lower(replace(var.connector_id, "-", "")), 0, 12)}"
+  audit_logs_name_suffix = var.audit_logs_legacy_names ? "" : "-${local.connector_suffix}"
 
   audit_logs_enabled       = local.admin_activity_logs != null
   audit_logs_project_input = local.logs_project_setting == null ? "" : local.logs_project_setting
