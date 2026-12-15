@@ -13,7 +13,7 @@ provider "google" {
 
 module "act" {
   source  = "act-security/act/google"
-  version = "~> 0.1"
+  version = "~> 1.0"
 
   project_id         = "act-host-project"
   organization_id    = "123456789012"
