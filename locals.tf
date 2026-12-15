@@ -28,6 +28,7 @@ locals {
   audit_logs_exclusion_clause      = local.audit_logs.exclusion_clause
 
   custom_role_metadata    = local.manifest.custom_role
+  custom_role_id          = "${local.custom_role_metadata.role_id_prefix}_${local.connector_suffix}"
   custom_role_permissions = jsondecode(file("${local.permissions_dir}/${local.manifest.custom_role.permissions_file}"))
   has_custom_role         = length(local.custom_role_permissions) > 0
 }

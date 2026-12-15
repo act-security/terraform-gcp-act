@@ -39,7 +39,7 @@ resource "google_organization_iam_member" "org_scope_roles" {
 resource "google_project_iam_custom_role" "act_security_custom" {
   count       = local.is_project_scope && local.has_custom_role ? 1 : 0
   project     = var.project_id
-  role_id     = "${local.custom_role_metadata.role_id_prefix}_${local.connector_suffix}"
+  role_id     = local.custom_role_id
   title       = local.custom_role_metadata.title
   description = local.custom_role_metadata.description
   stage       = local.custom_role_metadata.stage
@@ -56,7 +56,7 @@ resource "google_project_iam_member" "act_security_custom_binding" {
 resource "google_organization_iam_custom_role" "act_security_custom" {
   count       = local.is_org_scope && local.has_custom_role ? 1 : 0
   org_id      = local.organization_id
-  role_id     = "${local.custom_role_metadata.role_id_prefix}_${local.connector_suffix}"
+  role_id     = local.custom_role_id
   title       = local.custom_role_metadata.title
   description = local.custom_role_metadata.description
   stage       = local.custom_role_metadata.stage

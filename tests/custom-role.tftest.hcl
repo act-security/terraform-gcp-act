@@ -10,12 +10,8 @@ variables {
 run "project_custom_role_id_is_valid" {
   command = plan
 
-  module {
-    source = "./tests/custom-role"
-  }
-
   assert {
-    condition     = can(regex("^[a-zA-Z0-9_.]+$", output.project_role_id)) && output.project_role_id == "actSecurityCustom_0f1e2d3c4b5a"
+    condition     = can(regex("^[a-zA-Z0-9_.]+$", local.custom_role_id)) && local.custom_role_id == "actSecurityCustom_0f1e2d3c4b5a"
     error_message = "The custom role ID must hold only letters, digits, underscores and dots: the hyphens of the connector ID are stripped."
   }
 }
@@ -23,16 +19,12 @@ run "project_custom_role_id_is_valid" {
 run "organization_custom_role_id_is_valid" {
   command = plan
 
-  module {
-    source = "./tests/custom-role"
-  }
-
   variables {
     organization_id = "123456789012"
   }
 
   assert {
-    condition     = can(regex("^[a-zA-Z0-9_.]+$", output.organization_role_id)) && output.organization_role_id == "actSecurityCustom_0f1e2d3c4b5a"
+    condition     = can(regex("^[a-zA-Z0-9_.]+$", local.custom_role_id)) && local.custom_role_id == "actSecurityCustom_0f1e2d3c4b5a"
     error_message = "The organization custom role ID must hold only letters, digits, underscores and dots."
   }
 }
