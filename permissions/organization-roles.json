@@ -1,0 +1,9 @@
+[
+  { "role": "roles/viewer", "reason": "Reads the resources the scanner inventories." },
+  { "role": "roles/browser", "reason": "Reads the organization and folder nodes, so every scanned project's ancestor chain resolves." },
+  { "role": "roles/cloudasset.viewer", "reason": "Reads resource collections and resolves which projects the connection covers, including those nested in folders." },
+  { "role": "roles/iam.securityReviewer", "reason": "Reads IAM policies and security configuration." },
+  { "role": "roles/serviceusage.serviceUsageViewer", "reason": "Reads which APIs are enabled." },
+  { "role": "roles/policyanalyzer.activityAnalysisViewer", "reason": "Reads service account activity analysis." },
+  { "role": "roles/cloudaicompanion.codeRepositoryIndexesViewer", "reason": "Reads Gemini Code Assist code repository indexes and repository groups." }
+]

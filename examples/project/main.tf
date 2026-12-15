@@ -1,0 +1,13 @@
+provider "google" {
+  project = var.project_id
+}
+
+module "act" {
+  source = "../.."
+
+  project_id         = var.project_id
+  act_principal      = var.act_principal
+  service_account_id = var.service_account_id
+  connector_id       = var.connector_id
+  external_id        = var.external_id
+}

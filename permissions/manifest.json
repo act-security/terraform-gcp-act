@@ -1,0 +1,39 @@
+{
+  "deployment_version": "20261214-c9c2c1ff",
+  "custom_role": {
+    "role_id_prefix": "actSecurityCustom",
+    "title": "Act Security Custom Role",
+    "description": "Permissions required by Act Security beyond predefined Google roles",
+    "stage": "GA",
+    "permissions_file": "custom-role-permissions.json"
+  },
+  "bootstrap_apis_file": "bootstrap-apis.json",
+  "data_plane_apis_file": "data-plane-apis.json",
+  "organization_data_plane_apis_file": "organization-data-plane-apis.json",
+  "project_roles_file": "project-roles.json",
+  "organization_roles_file": "organization-roles.json",
+  "audit_logs_file": "audit-logs.json",
+  "permission_groups": [
+    {
+      "group": "access_map",
+      "label": "Access map",
+      "description": "Always on. The predefined roles and APIs below, at the project or the organization."
+    },
+    {
+      "group": "admin_activity_logs",
+      "label": "Admin Activity logs",
+      "description": "Organization scope only. Streams Admin Activity audit logs through an organization log sink into a Pub/Sub topic and pull subscription, and grants Act the roles below.",
+      "roles": [{ "role": "roles/pubsub.subscriber", "scope": "subscription" }, { "role": "roles/monitoring.viewer", "scope": "logs_project" }, { "role": "roles/logging.viewer", "scope": "organization" }],
+      "apis": ["monitoring.googleapis.com"],
+      "settings": ["logs_project", "logs_region"]
+    },
+    {
+      "group": "data_access_logs",
+      "label": "Data Access logs",
+      "description": "Requires admin_activity_logs. Widens the sink to Data Access audit logs and grants Act the role below. It never changes the organization's audit configuration.",
+      "roles": [{ "role": "roles/logging.privateLogViewer", "scope": "organization" }],
+      "apis": [],
+      "settings": []
+    }
+  ]
+}

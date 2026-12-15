@@ -1,0 +1,9 @@
+{
+  "topic": "act-audit-logs",
+  "subscription": "act-audit-logs-sub",
+  "sink": "act-audit-logs-sink",
+  "ack_deadline_seconds": 300,
+  "admin_activity_clause": "LOG_ID(\"cloudaudit.googleapis.com/activity\")",
+  "data_access_clause": "LOG_ID(\"cloudaudit.googleapis.com/data_access\")",
+  "exclusion_clause": "NOT protoPayload.serviceName=\"k8s.io\""
+}

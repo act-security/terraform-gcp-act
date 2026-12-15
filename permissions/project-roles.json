@@ -1,0 +1,13 @@
+[
+  { "role": "roles/viewer", "reason": "Reads the resources the scanner inventories." },
+  { "role": "roles/iam.securityReviewer", "reason": "Reads IAM policies and security configuration." },
+  { "role": "roles/cloudasset.viewer", "reason": "Reads resource collections through Cloud Asset Inventory." },
+  { "role": "roles/serviceusage.serviceUsageViewer", "reason": "Reads which APIs are enabled." },
+  { "role": "roles/logging.privateLogViewer", "reason": "Reads private audit logs." },
+  { "role": "roles/resourcemanager.tagViewer", "reason": "Reads resource tags." },
+  { "role": "roles/container.viewer", "reason": "Reads GKE clusters." },
+  { "role": "roles/recommender.viewer", "reason": "Reads IAM recommendations." },
+  { "role": "roles/iam.workloadIdentityPoolViewer", "reason": "Reads workload identity pools." },
+  { "role": "roles/policyanalyzer.activityAnalysisViewer", "reason": "Reads service account activity analysis." },
+  { "role": "roles/cloudaicompanion.codeRepositoryIndexesViewer", "reason": "Reads Gemini Code Assist code repository indexes and repository groups." }
+]
