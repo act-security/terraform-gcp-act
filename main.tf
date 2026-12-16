@@ -172,3 +172,26 @@ resource "google_organization_iam_member" "audit_logs_private_log_viewer" {
   role   = local.data_access_roles.organization
   member = "serviceAccount:${google_service_account.act_scanner.email}"
 }
+
+resource "terraform_data" "connector_ready" {
+  input = {
+    service_account_email   = google_service_account.act_scanner.email
+    audit_logs_region       = local.audit_logs_enabled && local.audit_logs_region != "" ? local.audit_logs_region : null
+    audit_logs_subscription = local.audit_logs_enabled ? "projects/${local.audit_logs_project_id}/subscriptions/${google_pubsub_subscription.audit_logs[0].name}" : null
+  }
+
+  depends_on = [
+    google_project_service.required_apis,
+    google_project_iam_member.project_scope_roles,
+    google_organization_iam_member.org_scope_roles,
+    google_project_iam_member.act_security_custom_binding,
+    google_organization_iam_member.act_security_custom_binding,
+    google_service_account_iam_member.workload_identity_user,
+    google_logging_organization_sink.audit_logs,
+    google_pubsub_topic_iam_member.audit_logs_sink_writer,
+    google_pubsub_subscription_iam_member.audit_logs_act_subscriber,
+    google_project_iam_member.audit_logs_monitoring_viewer,
+    google_organization_iam_member.audit_logs_logging_viewer,
+    google_organization_iam_member.audit_logs_private_log_viewer,
+  ]
+}

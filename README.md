@@ -120,6 +120,7 @@ The sink filter is `LOG_ID("cloudaudit.googleapis.com/activity")`, or `(LOG_ID("
 | Name | Version |
 | ---- | ------- |
 | google | >= 6.0 |
+| terraform | n/a |
 
 
 
@@ -145,6 +146,7 @@ The sink filter is `LOG_ID("cloudaudit.googleapis.com/activity")`, or `(LOG_ID("
 | [google_pubsub_topic_iam_member.audit_logs_sink_writer](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/pubsub_topic_iam_member) | resource |
 | [google_service_account.act_scanner](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/service_account) | resource |
 | [google_service_account_iam_member.workload_identity_user](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/service_account_iam_member) | resource |
+| [terraform_data.connector_ready](https://registry.terraform.io/providers/hashicorp/terraform/latest/docs/resources/data) | resource |
 
 ## Inputs
 
