@@ -1,6 +1,6 @@
 ## Permissions
 
-Act's service account gets these roles at the project or the organization and nothing else: exactly what Act requests when you connect Google Cloud from the Act console. The files in [`permissions/`](permissions) are the only source; the module and this section are built from them, and CI fails when this section drifts from them. The service account's description carries `deployment 20261214-c9c2c1ff`.
+Act's service account gets these roles at the project or the organization and nothing else: exactly what Act requests when you connect Google Cloud from the Act console. The files in [`permissions/`](permissions) are the only source; the module and this section are built from them, and CI fails when this section drifts from them. The service account's description carries `deployment 20261220-57f817b5`.
 
 ### Project roles
 
