@@ -61,7 +61,7 @@ variable "audit_logs_legacy_names" {
 }
 
 variable "permission_groups" {
-  description = "Permission groups this connector has, keyed by the group's script name in snake_case: access_map = {} (always on), admin_activity_logs = { logs_project, logs_region } (needs organization_id). data_access_logs = {} (needs admin_activity_logs): widens the sink to Data Access entries and grants roles/logging.privateLogViewer on the organization. It never changes the organization's audit configuration; turn Data Access logs on there with google_organization_iam_audit_config. Null is access_map alone. A group set to null is an error: leave it out to turn it off. A setting set to null takes its default. Removing a key removes the group on apply."
+  description = "Permission groups this connector has, keyed by the group's script name in snake_case: access_map = {} (always on), admin_activity_logs = { logs_project, logs_region } (needs organization_id). data_access_logs = {} (needs admin_activity_logs): widens the sink to every Data Access entry and grants roles/logging.privateLogViewer on the organization. It never changes the organization's audit configuration; turn Data Access logs on there with google_organization_iam_audit_config. Null is access_map alone. A group set to null is an error: leave it out to turn it off. A setting set to null takes its default. Removing a key removes the group on apply."
   type        = any
   default     = null
 

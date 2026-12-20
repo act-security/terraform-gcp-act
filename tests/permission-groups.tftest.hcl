@@ -38,8 +38,8 @@ run "admin_activity_logs_defaults" {
   }
 
   assert {
-    condition     = google_logging_organization_sink.audit_logs[0].filter == "LOG_ID(\"cloudaudit.googleapis.com/activity\") AND NOT protoPayload.serviceName=\"k8s.io\""
-    error_message = "Without the data_access_logs group the sink must route Admin Activity only."
+    condition     = google_logging_organization_sink.audit_logs[0].filter == "(LOG_ID(\"cloudaudit.googleapis.com/activity\") OR LOG_ID(\"cloudaudit.googleapis.com/policy\") OR (LOG_ID(\"cloudaudit.googleapis.com/data_access\") AND protoPayload.serviceName=(\"iamcredentials.googleapis.com\" OR \"sts.googleapis.com\"))) AND NOT protoPayload.serviceName=\"k8s.io\""
+    error_message = "Without the data_access_logs group the sink must route Admin Activity, Policy Denied and IAM and STS token Data Access entries."
   }
   assert {
     condition     = google_logging_organization_sink.audit_logs[0].name == "act-audit-logs-sink-0f1e2d3c4b5a" && google_pubsub_topic.audit_logs[0].name == "act-audit-logs-0f1e2d3c4b5a"
@@ -95,8 +95,8 @@ run "data_access_logs_widens_the_sink_and_grants_the_log_viewer" {
   }
 
   assert {
-    condition     = google_logging_organization_sink.audit_logs[0].filter == "(LOG_ID(\"cloudaudit.googleapis.com/activity\") OR LOG_ID(\"cloudaudit.googleapis.com/data_access\")) AND NOT protoPayload.serviceName=\"k8s.io\""
-    error_message = "With the data_access_logs group the sink must route Admin Activity and Data Access."
+    condition     = google_logging_organization_sink.audit_logs[0].filter == "(LOG_ID(\"cloudaudit.googleapis.com/activity\") OR LOG_ID(\"cloudaudit.googleapis.com/policy\") OR LOG_ID(\"cloudaudit.googleapis.com/data_access\")) AND NOT protoPayload.serviceName=\"k8s.io\""
+    error_message = "With the data_access_logs group the sink must route Admin Activity, Policy Denied and Data Access."
   }
   assert {
     condition     = length(google_organization_iam_member.audit_logs_private_log_viewer) == 1 && google_organization_iam_member.audit_logs_private_log_viewer[0].role == "roles/logging.privateLogViewer"

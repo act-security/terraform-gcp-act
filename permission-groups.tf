@@ -12,7 +12,7 @@ locals {
   logs_region_setting  = try(local.admin_activity_logs.logs_region, null)
 
   data_access_logs       = var.permission_groups != null && can(var.permission_groups.data_access_logs)
-  audit_logs_sink_filter = "${local.data_access_logs ? "(${local.audit_logs_admin_activity_clause} OR ${local.audit_logs_data_access_clause})" : local.audit_logs_admin_activity_clause} AND ${local.audit_logs_exclusion_clause}"
+  audit_logs_sink_filter = "(${local.audit_logs_admin_activity_clause} OR ${local.audit_logs_policy_denied_clause} OR ${local.data_access_logs ? local.audit_logs_data_access_clause : local.audit_logs_token_data_access_clause}) AND ${local.audit_logs_exclusion_clause}"
 
   audit_logs_name_suffix = var.audit_logs_legacy_names ? "" : "-${local.connector_suffix}"
 
