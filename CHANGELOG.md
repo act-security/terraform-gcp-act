@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/act-security/terraform-gcp-act/compare/v1.0.0...v1.1.0) (2026-12-20)
+
+
+### Features
+
+* route Policy Denied and IAM/STS token entries through the audit-log sink (RD-17928) ([#6](https://github.com/act-security/terraform-gcp-act/issues/6)) ([d4bd832](https://github.com/act-security/terraform-gcp-act/commit/d4bd83299d9fd679733329615e6e10483b5ecee3))
+
 ## 1.0.0 (2026-12-15)
 
 
