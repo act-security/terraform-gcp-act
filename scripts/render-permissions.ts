@@ -57,7 +57,9 @@ const AuditLogsFileSchema = z.strictObject({
   sink: z.string().min(1),
   ack_deadline_seconds: z.number().int().positive(),
   admin_activity_clause: z.string().min(1),
+  policy_denied_clause: z.string().min(1),
   data_access_clause: z.string().min(1),
+  token_data_access_clause: z.string().min(1),
   exclusion_clause: z.string().min(1),
 })
 
@@ -181,7 +183,7 @@ function renderAuditLogs({ auditLogs, file }: { auditLogs: AuditLogs; file: stri
   return [
     `With \`admin_activity_logs\`, from [\`${PERMISSIONS_DIR}/${file}\`](${PERMISSIONS_DIR}/${file}): topic \`${auditLogs.topic}\`, subscription \`${auditLogs.subscription}\` and organization sink \`${auditLogs.sink}\`, each suffixed with the first 12 characters of the connector ID unless \`audit_logs_legacy_names\` is true. The subscription's acknowledgement deadline is ${auditLogs.ack_deadline_seconds} seconds.`,
     '',
-    `The sink filter is \`${auditLogs.admin_activity_clause}\`, or \`(${auditLogs.admin_activity_clause} OR ${auditLogs.data_access_clause})\` with \`data_access_logs\`, followed by \`AND ${auditLogs.exclusion_clause}\`.`,
+    `The sink filter is \`(${auditLogs.admin_activity_clause} OR ${auditLogs.policy_denied_clause} OR ${auditLogs.token_data_access_clause}) AND ${auditLogs.exclusion_clause}\`. With \`data_access_logs\` it routes every Data Access entry: \`(${auditLogs.admin_activity_clause} OR ${auditLogs.policy_denied_clause} OR ${auditLogs.data_access_clause}) AND ${auditLogs.exclusion_clause}\`.`,
   ]
 }
 

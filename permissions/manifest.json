@@ -1,5 +1,5 @@
 {
-  "deployment_version": "20261214-c9c2c1ff",
+  "deployment_version": "20261220-57f817b5",
   "custom_role": {
     "role_id_prefix": "actSecurityCustom",
     "title": "Act Security Custom Role",
@@ -22,7 +22,7 @@
     {
       "group": "admin_activity_logs",
       "label": "Admin Activity logs",
-      "description": "Organization scope only. Streams Admin Activity audit logs through an organization log sink into a Pub/Sub topic and pull subscription, and grants Act the roles below.",
+      "description": "Organization scope only. Streams Admin Activity and Policy Denied audit logs, and the IAM and STS token Data Access entries the organization logs, through an organization log sink into a Pub/Sub topic and pull subscription, and grants Act the roles below.",
       "roles": [{ "role": "roles/pubsub.subscriber", "scope": "subscription" }, { "role": "roles/monitoring.viewer", "scope": "logs_project" }, { "role": "roles/logging.viewer", "scope": "organization" }],
       "apis": ["monitoring.googleapis.com"],
       "settings": ["logs_project", "logs_region"]
@@ -30,7 +30,7 @@
     {
       "group": "data_access_logs",
       "label": "Data Access logs",
-      "description": "Requires admin_activity_logs. Widens the sink to Data Access audit logs and grants Act the role below. It never changes the organization's audit configuration.",
+      "description": "Requires admin_activity_logs. Widens the sink to every Data Access audit log and grants Act the role below. It never changes the organization's audit configuration.",
       "roles": [{ "role": "roles/logging.privateLogViewer", "scope": "organization" }],
       "apis": [],
       "settings": []
