@@ -5,6 +5,8 @@
   "initial-version": "1.0.0",
   "force-tag-creation": true,
   "packages": {
-    ".": {}
+    ".": {
+      "extra-files": [".header.md", "README.md"]
+    }
   }
 }
