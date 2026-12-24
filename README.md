@@ -6,14 +6,15 @@ Its inputs are the onboarding values Act issues for the connector (`act_principa
 
 ## Usage
 
+<!-- x-release-please-start-version -->
 ```hcl
 provider "google" {
   project = "act-host-project"
 }
 
 module "act" {
-  source  = "act-security/act/google"
-  version = "~> 1.0"
+  source  = "act-security/act/gcp"
+  version = "1.1.0"
 
   project_id         = "act-host-project"
   organization_id    = "123456789012"
@@ -27,6 +28,7 @@ module "act" {
   }
 }
 ```
+<!-- x-release-please-end -->
 
 Pass `permission_groups` as Act's onboarding lists them. `admin_activity_logs` needs `organization_id`; `data_access_logs` needs `admin_activity_logs`. See [`examples/`](examples) for a project, an organization and an organization with audit logs.
 
